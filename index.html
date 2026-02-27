@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolve 360° Fitness Studio</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1e2b37;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* header / navigation */
+        .navbar {
+            background: #0b2027;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #f4c542;
+            font-size: 1.2rem;
+            font-weight: 300;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+        .nav-links a:hover {
+            color: #f4c542;
+            border-bottom: 2px solid #f4c542;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+            flex: 1;
+        }
+
+        /* sections (pages simulated as sections) */
+        .page-section {
+            background: white;
+            border-radius: 28px;
+            padding: 2.2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 20, 20, 0.05);
+            transition: 0.2s;
+            scroll-margin-top: 2rem;
+        }
+
+        .page-section h2 {
+            font-size: 2.2rem;
+            color: #0b2027;
+            margin-bottom: 1rem;
+            border-left: 8px solid #f4c542;
+            padding-left: 1.2rem;
+        }
+
+        .page-section h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 0.8rem 0;
+            color: #1f3a45;
+        }
+
+        /* home highlight */
+        .hero-highlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+            margin: 2rem 0 0.5rem;
+        }
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+        .contact-chip {
+            background: #eef3f6;
+            border-radius: 60px;
+            padding: 1.5rem 2rem;
+            margin-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-around;
+            border: 1px solid #dae2e9;
+        }
+        .chip-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+        }
+        .chip-item i {
+            font-size: 1.8rem;
+            color: #f4c542;
+            width: 40px;
+            text-align: center;
+        }
+        .chip-item a {
+            text-decoration: none;
+            color: #1e2b37;
+            font-weight: 500;
+        }
+        .chip-item a:hover {
+            color: #b87c1b;
+        }
+
+        .map-placeholder {
+            background: #d9e2e9;
+            border-radius: 24px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            margin: 2rem 0 1rem;
+            border: 1px solid #b3c9d4;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .map-placeholder i {
+            font-size: 3rem;
+            color: #2d5f73;
+            margin-bottom: 0.5rem;
+        }
+
+        /* privacy & terms styling */
+        .legal-list {
+            list-style-type: none;
+            margin: 1.2rem 0;
+        }
+        .legal-list li {
+            margin-bottom: 0.7rem;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+        .legal-list li:before {
+            content: "✓";
+            color: #f4c542;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .small-note {
+            color: #4f6573;
+            font-style: italic;
+            margin-top: 1rem;
+            border-top: 1px dashed #cbd8e0;
+            padding-top: 1rem;
+        }
+
+        /* contact page specifics */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0 1rem;
+        }
+        .contact-info-block {
+            background: #f3f7fa;
+            border-radius: 28px;
+            padding: 2rem;
+        }
+        .contact-info-block p {
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+        .contact-info-block i {
+            color: #f4c542;
+            width: 40px;
+            font-size: 1.6rem;
+        }
+        .contact-form {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e0ecf2;
+        }
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1.5px solid #d4e0e8;
+            border-radius: 40px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .form-group textarea {
+            border-radius: 28px;
+            resize: vertical;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #f4c542;
+            box-shadow: 0 0 0 3px rgba(244,197,66,0.2);
+        }
+        .btn {
+            background: #0b2027;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #f4c542;
+            color: #0b2027;
+        }
+
+        /* footer with copyright */
+        .footer {
+            background: #0b2027;
+            color: #bcd1dd;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+        .footer p {
+            margin: 0.3rem 0;
+        }
+        .footer a {
+            color: #f4c542;
+            text-decoration: none;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            .page-section {
+                padding: 1.5rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-highlight {
+                gap: 1rem;
+            }
+            .chip-item {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- header with navigation to pages -->
+    <header class="navbar">
+        <div class="logo">
+            <h1>EVOLVE 360° <span>fitness studio</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#terms">Terms</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- main container: all pages as sections (single page with anchor navigation) -->
+    <main class="container">
+        <!-- HOME page section (includes all core details) -->
+        <section id="home" class="page-section">
+            <h2><i class="fas fa-dumbbell" style="color: #f4c542; margin-right: 12px;"></i> Evolve 360° Fitness Studio</h2>
+            <div class="hero-highlight">
+                <div class="hero-text">
+                    <p><strong>Your journey to a stronger, healthier you — in the heart of Chennai.</strong> We offer personalized training, group classes, and a premium workout experience.</p>
+                </div>
+                <div style="min-width: 200px;">
+                    <img src="https://via.placeholder.com/300x150/f0f5f8/1e2b37?text=FITNESS+STUDIO" alt="studio vibe" style="max-width:100%; border-radius:30px; box-shadow: 0 6px 14px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+
+            <!-- contact details chip (phone, email, address) as requested -->
+            <div class="contact-chip">
+                <div class="chip-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span><a href="tel:+919003018206">9003018206</a></span>
+                </div>
+                <div class="chip-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><a href="mailto:evolvefittnesstudio@gmail.com">evolvefittnesstudio@gmail.com</a></span>
+                </div>
+                <div class="chip-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Chennai, Tamil Nadu, 600014</span>
+                </div>
+            </div>
+
+            <!-- visual map placeholder with location emphasis -->
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>📍 Chennai – 600014</h3>
+                <p>Thyagaraya Road, Pondy Bazaar (near Panagal Park) · Tamil Nadu</p>
+                <div style="background:#b6cfdd; height: 3px; width: 80px; margin: 15px auto;"></div>
+                <span style="background:#1e2b37; color:white; padding:0.3rem 1.2rem; border-radius:40px;"><i class="fas fa-clock"></i> Open today: 6am – 10pm</span>
+            </div>
+            <p style="text-align: right; margin-top: 1rem;"><i class="fas fa-check-circle" style="color: #f4c542;"></i> #Evolve360 – where fitness meets community.</p>
+        </section>
+
+        <!-- PRIVACY POLICY page section -->
+        <section id="privacy" class="page-section">
+            <h2><i class="fas fa-lock" style="color: #f4c542; margin-right: 12px;"></i> Privacy Policy</h2>
+            <p><strong>Last updated: March 2025</strong> — At Evolve 360 Fitness Studio, we respect your privacy.</p>
+            <h3>📋 Information we collect</h3>
+            <ul class="legal-list">
+                <li>Name, contact details (email, phone) when you register or contact us.</li>
+                <li>Health-related data only with explicit consent for tailored training.</li>
+                <li>Website usage data to improve your experience.</li>
+            </ul>
+            <h3>🔐 How we use your information</h3>
+            <ul class="legal-list">
+                <li>To manage your membership, classes, and communicate updates.</li>
+                <li>We never sell or rent your personal data.</li>
+                <li>Secure storage and restricted access within our team.</li>
+            </ul>
+            <h3>📞 Contact & rights</h3>
+            <p>You may request access or deletion of your data by emailing <strong>evolvefittnesstudio@gmail.com</strong> or calling 9003018206.</p>
+            <div class="small-note">
+                <i class="fas fa-shield-alt"></i> This policy applies to information collected at our Chennai studio (600014) and digital services.
+            </div>
+        </section>
+
+        <!-- TERMS AND CONDITIONS page section -->
+        <section id="terms" class="page-section">
+            <h2><i class="fas fa-file-contract" style="color: #f4c542; margin-right: 12px;"></i> Terms & Conditions</h2>
+            <p>By using Evolve 360 Fitness Studio facilities and website you agree to the following:</p>
+            <h3>✅ Membership & use</h3>
+            <ul class="legal-list">
+                <li>All members must be 15+ (under 18 require guardian consent).</li>
+                <li>Fees are non-transferable; refunds follow studio policy.</li>
+                <li>Proper gym attire and respectful conduct are mandatory.</li>
+            </ul>
+            <h3>⚠️ Liability & waivers</h3>
+            <ul class="legal-list">
+                <li>Exercise involves inherent risks; you agree to follow trainer instructions.</li>
+                <li>Evolve 360 is not liable for injuries arising from negligence or improper use.</li>
+                <li>Report any equipment issues immediately to staff.</li>
+            </ul>
+            <h3>📆 Bookings & cancellation</h3>
+            <p>Class bookings can be cancelled up to 2 hours before start via app or phone. No-shows may incur a fee for unlimited plans.</p>
+            <p><i class="fas fa-gavel"></i> These terms are governed by the laws of India, Chennai jurisdiction.</p>
+            <div class="small-note">
+                For complete terms, please visit the studio or contact us. Updated 2025.
+            </div>
+        </section>
+
+        <!-- CONTACT page section (dedicated contact page) -->
+        <section id="contact" class="page-section">
+            <h2><i class="fas fa-address-card" style="color: #f4c542; margin-right: 12px;"></i> Contact & Visit</h2>
+            <div class="contact-grid">
+                <!-- left side: contact details repeated + additional info -->
+                <div class="contact-info-block">
+                    <p><i class="fas fa-phone-alt"></i> <strong>Call / WhatsApp</strong><br><a href="tel:+919003018206">+91 90030 18206</a></p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email</strong><br><a href="mailto:evolvefittnesstudio@gmail.com">evolvefittnesstudio@gmail.com</a></p>
+                    <p><i class="fas fa-map-pin"></i> <strong>Studio address</strong><br> 27, North Usman Road, T. Nagar,<br> Chennai – 600014, Tamil Nadu</p>
+                    <p><i class="fas fa-id-card"></i> <strong>Studio hours</strong><br> Mon–Sat: 6am – 10pm <br> Sun: 7am – 2pm</p>
+                </div>
+                <!-- right side: contact form (visual/static, non-functional demo) -->
+                <div class="contact-form">
+                    <h3 style="margin-top: 0;">Send a message</h3>
+                    <form onsubmit="alert('Thank you! This is a demo form — we received your inquiry. (Studio will respond soon)'); return false;">
+                        <div class="form-group">
+                            <label>Your name</label>
+                            <input type="text" placeholder="e.g. Arjun" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email address</label>
+                            <input type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone (optional)</label>
+                            <input type="text" placeholder="9003018206">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="3" placeholder="I'd like to know about memberships..."></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send message</button>
+                    </form>
+                </div>
+            </div>
+            <!-- extra map marker line -->
+            <p style="margin-top: 1.8rem; text-align: center; background: #eaf1f6; border-radius: 60px; padding: 0.7rem;"><i class="fas fa-location-dot" style="color:#f4c542;"></i> <strong>Landmark:</strong> near Pondy Bazaar signal, opposite to Chennai Silks.</p>
+        </section>
+    </main>
+
+    <!-- FOOTER with copyright and credits (explicitly required) -->
+    <footer class="footer">
+        <p><i class="far fa-copyright"></i> 2025 Evolve 360 Fitness Studio. All rights reserved.</p>
+        <p>9003018206 | evolvefittnesstudio@gmail.com | Chennai 600014</p>
+        <p><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#contact">Contact</a></p>
+        <p style="font-size: 0.9rem; opacity:0.8;">📍 Studio address: 27, North Usman Road, T. Nagar, Chennai – 600014</p>
+    </footer>
+
+    <!-- optional smooth scroll behavior -->
+    <script>
+        (function() {
+            // smooth scroll for anchor links
+            document.querySelectorAll('.nav-links a, .footer a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
